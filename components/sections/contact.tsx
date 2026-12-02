@@ -27,7 +27,7 @@ export function Contact() {
           <li className="border-t border-border">
             <a
               href={mailto}
-              className="group flex items-center justify-between gap-4 py-6 transition-colors hover:text-accent"
+              className="group flex items-center justify-between gap-4 px-2 py-6 transition-all duration-300 hover:bg-surface/60 hover:px-4 hover:text-accent"
             >
               <span className="flex flex-col gap-1 md:flex-row md:items-baseline md:gap-10">
                 <span className="w-24 font-mono text-[11px] tracking-widest text-muted-foreground uppercase">
@@ -47,7 +47,7 @@ export function Contact() {
             <li key={link.label} className="border-t border-border last:border-b">
               <ExternalLink
                 href={link.href}
-                className="group flex items-center justify-between gap-4 py-6 transition-colors hover:text-accent"
+                className="group flex items-center justify-between gap-4 px-2 py-6 transition-all duration-300 hover:bg-surface/60 hover:px-4 hover:text-accent"
               >
                 <span className="flex flex-col gap-1 md:flex-row md:items-baseline md:gap-10">
                   <span className="w-24 font-mono text-[11px] tracking-widest text-muted-foreground uppercase">

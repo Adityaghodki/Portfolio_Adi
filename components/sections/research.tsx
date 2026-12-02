@@ -37,13 +37,17 @@ export function Research() {
             </div>
           </div>
 
-          <div className="reveal mt-16 md:mt-20">
+          <div className="reveal mt-16 rounded-sm border border-border/80 bg-background/60 p-4 transition-colors duration-300 hover:border-border-strong md:mt-20 md:p-6">
             <ArchitectureDiagram diagram={research.diagram} />
           </div>
 
           <div className="mt-16 grid gap-x-12 gap-y-10 md:mt-20 md:grid-cols-2 lg:grid-cols-3">
-            {research.sections.map((s) => (
-              <div key={s.title} className="reveal">
+            {research.sections.map((s, i) => (
+              <div
+                key={s.title}
+                className="reveal"
+                style={{ '--stagger': `${i * 75}ms` } as React.CSSProperties}
+              >
                 <CaseBlock block={{ ...s, points: 'points' in s ? [...s.points] : undefined }} />
               </div>
             ))}

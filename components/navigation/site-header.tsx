@@ -2,17 +2,36 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { navItems, profile } from '@/data/profile'
 import { cn } from '@/lib/utils'
 import { MobileMenu } from './mobile-menu'
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const [activeId, setActiveId] = useState('')
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16)
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 16)
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+      setProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0)
+
+      let current = ''
+      for (const item of navItems) {
+        const id = item.href.replace('#', '')
+        const el = document.getElementById(id)
+        if (el) {
+          const top = el.getBoundingClientRect().top
+          if (top <= 160) current = item.href
+        }
+      }
+      setActiveId(current)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -60,12 +79,12 @@ export function SiteHeader() {
           {profile.name}
         </a>
 
-        <div className="flex items-center gap-8">
-          <p className="hidden items-center gap-2 font-mono text-[11px] tracking-wide text-muted-foreground lg:flex">
+        <div className="flex items-center gap-5 md:gap-7">
+          <p className="hidden items-center gap-2.5 font-mono text-[11px] tracking-wide text-muted-foreground lg:flex">
             <span
               className={cn(
                 'size-1.5 rounded-full',
-                profile.availability.openToWork ? 'bg-accent' : 'bg-muted-foreground',
+                profile.availability.openToWork ? 'pulse-dot bg-accent' : 'bg-muted-foreground',
               )}
               aria-hidden="true"
             />
@@ -74,18 +93,33 @@ export function SiteHeader() {
 
           <nav aria-label="Primary" className="hidden md:block">
             <ul className="flex items-center gap-7">
-              {navItems.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="link-underline pb-0.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
+              {navItems.map((item) => {
+                const isActive = activeId === item.href
+                return (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      className={cn(
+                        'link-underline pb-0.5 text-sm transition-colors',
+                        isActive
+                          ? 'text-foreground'
+                          : 'text-muted-foreground hover:text-foreground',
+                      )}
+                      style={
+                        isActive
+                          ? { backgroundSize: '100% 1px', color: 'var(--foreground)' }
+                          : undefined
+                      }
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                )
+              })}
             </ul>
           </nav>
+
+          <ThemeToggle />
 
           <button
             ref={toggleRef}
@@ -100,6 +134,12 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-accent transition-transform duration-150 ease-out"
+        style={{ transform: `scaleX(${progress})` }}
+      />
 
       <MobileMenu open={open} onNavigate={() => setOpen(false)} status={status} />
     </header>

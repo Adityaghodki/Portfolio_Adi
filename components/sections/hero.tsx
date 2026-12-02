@@ -1,13 +1,38 @@
+'use client'
+
+import { useRef } from 'react'
 import { ArrowDownRight, ArrowRight } from 'lucide-react'
 import { profile } from '@/data/profile'
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null)
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const el = sectionRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const x = ((e.clientX - rect.left) / rect.width) * 100
+    const y = ((e.clientY - rect.top) / rect.height) * 100
+    el.style.setProperty('--mx', `${x.toFixed(2)}%`)
+    el.style.setProperty('--my', `${y.toFixed(2)}%`)
+  }
+
   return (
     <section
+      ref={sectionRef}
+      onPointerMove={handlePointerMove}
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden pt-28"
     >
-      <div className="hero-grid absolute inset-0 -z-10" aria-hidden="true" />
+      <div className="hero-grid absolute inset-0 -z-20" aria-hidden="true" />
+      <div
+        className="hero-spotlight pointer-events-none absolute inset-0 -z-10 transition-opacity duration-500"
+        aria-hidden="true"
+      />
+      <div
+        className="ambient-orb pointer-events-none absolute -top-24 right-[10%] -z-10 size-[34rem] rounded-full bg-accent/10 blur-[120px]"
+        aria-hidden="true"
+      />
 
       <div className="mx-auto w-full max-w-7xl px-5 pb-12 md:px-10 md:pb-16">
         <p
@@ -48,7 +73,7 @@ export function Hero() {
           >
             <a
               href="#projects"
-              className="group inline-flex h-12 items-center gap-3 bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-accent"
+              className="btn-shimmer group inline-flex h-12 items-center gap-3 bg-foreground px-5 text-sm font-medium text-background transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent hover:text-accent-foreground"
             >
               Explore My Work
               <ArrowDownRight
@@ -58,7 +83,7 @@ export function Hero() {
             </a>
             <a
               href="#contact"
-              className="group inline-flex h-12 items-center gap-3 border border-border-strong px-5 text-sm font-medium transition-colors hover:border-foreground"
+              className="group inline-flex h-12 items-center gap-3 border border-border-strong px-5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent"
             >
               Get In Touch
               <ArrowRight
@@ -78,10 +103,18 @@ export function Hero() {
           {profile.focusAreas.map((area, i) => (
             <li
               key={area}
-              className="flex items-center gap-3 border-border px-5 py-4 font-mono text-[11px] tracking-[0.15em] uppercase md:border-l md:px-10 md:first:border-l-0 [&:nth-child(even)]:border-l md:[&:nth-child(even)]:border-l [&:nth-child(n+3)]:border-t md:[&:nth-child(n+3)]:border-t-0"
+              className="group relative flex items-center gap-3 border-border px-5 py-4 font-mono text-[11px] tracking-[0.15em] uppercase transition-colors duration-300 hover:bg-surface/60 md:border-l md:px-10 md:first:border-l-0 [&:nth-child(even)]:border-l md:[&:nth-child(even)]:border-l [&:nth-child(n+3)]:border-t md:[&:nth-child(n+3)]:border-t-0"
             >
-              <span className="text-accent">{String(i + 1).padStart(2, '0')}</span>
-              {area}
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[1.5px] origin-left scale-x-0 bg-accent transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
+              />
+              <span className="text-accent transition-transform duration-300 group-hover:translate-x-0.5">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span className="transition-colors duration-300 group-hover:text-foreground">
+                {area}
+              </span>
             </li>
           ))}
         </ul>

@@ -13,10 +13,13 @@ export function Skills() {
         {skillGroups.map((group, i) => (
           <div
             key={group.title}
-            className="reveal group grid gap-3 border-t border-border py-6 transition-colors hover:border-border-strong md:grid-cols-12 md:gap-6"
+            style={{ '--stagger': `${i * 70}ms` } as React.CSSProperties}
+            className="reveal group grid gap-3 border-t border-border py-6 transition-colors duration-300 hover:border-accent/60 md:grid-cols-12 md:gap-6"
           >
             <dt className="flex items-baseline gap-4 md:col-span-4">
-              <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-mono text-xs text-accent transition-transform duration-300 group-hover:translate-x-0.5">
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <span className="font-mono text-xs tracking-[0.15em] text-muted-foreground uppercase transition-colors group-hover:text-foreground">
                 {group.title}
               </span>
@@ -24,7 +27,7 @@ export function Skills() {
             <dd className="md:col-span-8">
               <ul className="flex flex-wrap gap-x-2 gap-y-1 text-xl leading-snug tracking-tight md:text-2xl">
                 {group.items.map((item, j) => (
-                  <li key={item}>
+                  <li key={item} className="transition-colors duration-200 hover:text-accent">
                     {item}
                     {j < group.items.length - 1 && (
                       <span aria-hidden="true" className="text-border-strong">

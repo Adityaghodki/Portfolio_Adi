@@ -53,6 +53,7 @@ export function About() {
         <aside
           aria-label="Engineering philosophy"
           className="reveal flex flex-col gap-10 md:col-span-9 md:col-start-4 lg:col-span-4 lg:col-start-9"
+          style={{ '--stagger': '120ms' } as React.CSSProperties}
         >
           <div>
             <h3 className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">
@@ -60,10 +61,17 @@ export function About() {
             </h3>
             <ol className="mt-4 flex flex-col">
               {principles.map((p, i) => (
-                <li key={p.title} className="grid grid-cols-[2rem_1fr] gap-2 border-t border-border py-4">
-                  <span className="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
+                <li
+                  key={p.title}
+                  className="group grid grid-cols-[2rem_1fr] gap-2 border-t border-border py-4 transition-colors duration-300 hover:border-accent/60"
+                >
+                  <span className="font-mono text-xs text-accent transition-transform duration-300 group-hover:translate-x-0.5">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   <div>
-                    <p className="font-medium">{p.title}</p>
+                    <p className="font-medium transition-colors duration-300 group-hover:text-accent">
+                      {p.title}
+                    </p>
                     <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
                   </div>
                 </li>
@@ -76,7 +84,10 @@ export function About() {
             </h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {interests.map((item) => (
-                <li key={item} className="border border-border px-2.5 py-1 font-mono text-xs text-muted-foreground">
+                <li
+                  key={item}
+                  className="border border-border px-2.5 py-1 font-mono text-xs text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-foreground"
+                >
                   {item}
                 </li>
               ))}

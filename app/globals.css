@@ -9,6 +9,7 @@
   --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-glow: var(--glow);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
@@ -20,12 +21,28 @@
   color-scheme: dark;
   --background: #0b0b0c;
   --surface: #121214;
+  --surface-elevated: #18181b;
   --foreground: #ecebe6;
   --muted-foreground: #8e8e8a;
   --border: #232326;
   --border-strong: #34343a;
   --accent: #6cc4dc;
   --accent-foreground: #071317;
+  --glow: rgba(108, 196, 220, 0.16);
+}
+
+html.light {
+  color-scheme: light;
+  --background: #f6f5f0;
+  --surface: #eceae3;
+  --surface-elevated: #ffffff;
+  --foreground: #111113;
+  --muted-foreground: #5c5c60;
+  --border: #dcdad2;
+  --border-strong: #b8b5aa;
+  --accent: #0e7490;
+  --accent-foreground: #f6f5f0;
+  --glow: rgba(14, 116, 144, 0.14);
 }
 
 @layer base {
@@ -42,6 +59,14 @@
     background: var(--background);
     color: var(--foreground);
     font-feature-settings: 'ss01', 'cv11';
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    body {
+      transition:
+        background-color 0.4s var(--ease-out-expo),
+        color 0.4s var(--ease-out-expo);
+    }
   }
 
   ::selection {
@@ -72,7 +97,15 @@
       linear-gradient(to right, var(--border) 1px, transparent 1px),
       linear-gradient(to bottom, var(--border) 1px, transparent 1px);
     background-size: 72px 72px;
-    mask-image: radial-gradient(ellipse 70% 60% at 70% 30%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 75% 65% at 70% 30%, #000 25%, transparent 78%);
+  }
+
+  .hero-spotlight {
+    background: radial-gradient(
+      600px circle at var(--mx, 70%) var(--my, 30%),
+      var(--glow),
+      transparent 70%
+    );
   }
 
   .link-underline {
@@ -108,6 +141,31 @@
   .edge-flow {
     stroke-dasharray: 5 7;
   }
+
+  .btn-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-110%) skewX(-20deg);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.22),
+      transparent
+    );
+    transition: transform 0.65s var(--ease-out-expo);
+    pointer-events: none;
+  }
+
+  .btn-shimmer:hover::after,
+  .btn-shimmer:focus-visible::after {
+    transform: translateX(110%) skewX(-20deg);
+  }
 }
 
 @supports (interpolate-size: allow-keywords) {
@@ -134,12 +192,39 @@
     animation: dash-flow 1.2s linear infinite;
   }
 
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
+  .pulse-dot {
+    position: relative;
+  }
+
+  .pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    border: 1px solid var(--accent);
+    animation: sonar-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .ambient-orb {
+    animation: orb-float 14s ease-in-out infinite alternate;
+  }
+
+  .tab-panel-enter {
+    animation: tab-enter 0.45s var(--ease-out-expo) both;
+  }
+
+  html.reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.8s var(--ease-out-expo),
+      transform 0.8s var(--ease-out-expo);
+    transition-delay: var(--stagger, 0ms);
+  }
+
+  html.reveal-ready .reveal[data-visible='true'] {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -148,6 +233,7 @@
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 
@@ -163,10 +249,31 @@
   }
 }
 
-@keyframes reveal {
+@keyframes sonar-ping {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes orb-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-32px, 24px, 0) scale(1.08);
+  }
+}
+
+@keyframes tab-enter {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;

@@ -7,7 +7,10 @@ export function StackList({ items, label }: { items: readonly string[]; label: s
   return (
     <ul aria-label={label} className="flex flex-wrap gap-1.5">
       {items.map((t) => (
-        <li key={t} className="border border-border px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+        <li
+          key={t}
+          className="border border-border px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors duration-200 hover:border-accent/60 hover:text-foreground"
+        >
           {t}
         </li>
       ))}
@@ -86,7 +89,7 @@ export function ProjectCase({ project }: { project: Project }) {
           </div>
         </div>
 
-        <div className="lg:col-span-8">
+        <div className="rounded-sm border border-border/80 bg-surface/40 p-4 transition-colors duration-300 hover:border-border-strong md:p-6 lg:col-span-8">
           <ArchitectureDiagram diagram={project.diagram} />
         </div>
       </div>

@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
+import { ThemeProvider } from '@/components/theme/theme-provider'
+import { ScrollRevealObserver } from '@/components/ui/scroll-reveal-observer'
 import { profile } from '@/data/profile'
 import { siteDescription, siteTitle, siteUrl } from '@/lib/site'
 import './globals.css'
@@ -50,11 +52,26 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0b0b0c',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0b0b0c' },
+    { media: '(prefers-color-scheme: light)', color: '#f6f5f0' },
+  ],
+  colorScheme: 'dark light',
   width: 'device-width',
   initialScale: 1,
 }
+
+const themeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('portfolio-theme');
+    var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    if (stored === 'light' || (!stored && prefersLight)) {
+      document.documentElement.classList.add('light');
+    }
+  } catch (e) {}
+})();
+`
 
 export default function RootLayout({
   children,
@@ -62,9 +79,19 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="bg-background font-sans text-foreground antialiased">
-        {children}
+        <ThemeProvider>
+          <ScrollRevealObserver />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   )

@@ -82,10 +82,11 @@ export function SystemsExplorer() {
       </div>
 
       <div
+        key={current.diagram.id}
         role="tabpanel"
         id={`panel-${current.diagram.id}`}
         aria-labelledby={`tab-${current.diagram.id}`}
-        className="grid gap-10 lg:grid-cols-12 [&>*]:min-w-0"
+        className="tab-panel-enter grid gap-10 lg:grid-cols-12 [&>*]:min-w-0"
       >
         <div className="flex flex-col gap-3 lg:col-span-3">
           <p className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">Principle</p>

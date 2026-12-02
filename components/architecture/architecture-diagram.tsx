@@ -194,7 +194,7 @@ export function ArchitectureDiagram({ diagram }: { diagram: Diagram }) {
                     markerEnd={`url(#${uid}-arrow${active ? '-active' : ''})`}
                     className={cn(
                       'transition-[stroke] duration-300',
-                      active && hoverId && 'edge-flow',
+                      active && 'edge-flow',
                     )}
                   />
                   {edge.label && (
